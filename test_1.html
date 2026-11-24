@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Resignation - PACE HR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            background-color: #f5f5f5;
+        }
+
+        /* Top Navigation Bar */
+        .top-nav {
+            background: linear-gradient(to bottom, #4a6a8a, #2c4a6a);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+
+        .top-nav .left-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .top-nav .left-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 2px 6px;
+        }
+
+        .top-nav .left-menu .separator {
+            color: #ccc;
+        }
+
+        .top-nav .right-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .top-nav .right-menu a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .top-nav .right-menu .sign-out {
+            font-weight: bold;
+        }
+
+        /* Header Bar */
+        .header {
+            background: linear-gradient(to bottom, #1a3a5c, #0d2340);
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            border-bottom: 3px solid #c0392b;
+        }
+
+        .header .logo {
+            background-color: #c0392b;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            padding: 5px 12px;
+            border: 2px solid white;
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .header .logo span {
+            color: #1a3a5c;
+            background-color: white;
+            padding: 0 4px;
+            margin-left: 2px;
+        }
+
+        .header .welcome-text {
+            flex: 1;
+            text-align: center;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Sub-header */
+        .sub-header {
+            background-color: #e8e8e8;
+            text-align: right;
+            padding: 4px 15px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .sub-header a {
+            color: #0066cc;
+            text-decoration: underline;
+            font-size: 11px;
+            margin-left: 5px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background-color: white;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 40px 60px;
+            min-height: 500px;
+        }
+
+        .salutation {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .resignation-message {
+            line-height: 1.8;
+            font-size: 13px;
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .declaration-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .declaration-box {
+            border: 1px solid #999;
+            padding: 15px;
+            height: 180px;
+            overflow-y: scroll;
+            font-size: 12px;
+            line-height: 1.8;
+            background-color: #fafafa;
+        }
+
+        .declaration-box p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .declaration-box .clause-label {
+            font-weight: normal;
+        }
+
+        /* Form Section */
+        .form-section {
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+
+        .form-row label {
+            width: 180px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .form-row input[type="text"],
+        .form-row input[type="date"],
+        .form-row select,
+        .form-row textarea {
+            flex: 1;
+            padding: 5px 8px;
+            border: 1px solid #999;
+            font-size: 13px;
+            max-width: 300px;
+        }
+
+        .form-row input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .checkbox-row {
+            margin-top: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .checkbox-row label {
+            width: auto;
+            font-weight: normal;
+        }
+
+        /* Buttons */
+        .button-row {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 6px 20px;
+            font-size: 12px;
+            cursor: pointer;
+            border: 1px solid #666;
+            background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+        }
+
+        .btn:hover {
+            background: linear-gradient(to bottom, #e0e0e0, #c0c0c0);
+        }
+
+        .btn-submit {
+            background: #999;
+            color: white;
+            border-color: #777;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="left-menu">
+            <a href="#">Favorites ▾</a>
+            <span class="separator">›</span>
+            <a href="#">Main Menu ▾</a>
+            <span class="separator">›</span>
+            <a href="#">Employee Self Service ▾</a>
+            <span class="separator">›</span>
+            <a href="#">Exit ▾</a>
+            <span class="separator">›</span>
+            <a href="#">Submit Resignation</a>
+        </div>
+        <div class="right-menu">
+            <a href="#">Home</a>
+            <a href="#">Worklist</a>
+            <a href="#">Add to Favorites</a>
+            <a href="#" class="sign-out">Sign out</a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">PACE<span>HR</span></div>
+        <div class="welcome-text">Welcome Abhijit Samantaray</div>
+    </div>
+
+    <!-- Sub Header -->
+    <div class="sub-header">
+        <a href="#">New Window</a> |
+        <a href="#">Help</a> |
+        <a href="#">Personalize Page</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="form-row">
+                <label>Employee Name:</label>
+                <input type="text" value="Abhijit Samantaray" disabled>
+            </div>
+            <div class="form-row">
+                <label>Employee Id:</label>
+                <input type="text" value="1015467" disabled>
+            </div>
+            <div class="form-row">
+                <label>Immediate Manager:</label>
+                <input type="text" value="Kailash Jha" disabled>
+            </div>
+            <div class="form-row">
+                <label>Date of Submission:</label>
+                <input type="text" value="29/06/2026" disabled style="font-family: Arial, sans-serif; font-size: 13px;">
+            </div>
+            <div class="form-row">
+                <label>Last Working Day:</label>
+                <input type="text" value="28/09/2026" disabled style="font-family: Arial, sans-serif; font-size: 13px;">
+            </div>
+            <div class="form-row">
+                <label>Reason for Leaving:</label>
+                <select id="reason" disabled>
+                    <option value="better_opportunity" selected>Better Opportunity</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <label>Remarks:</label>
+                <textarea id="remarks" rows="3" cols="40" disabled>Finding some better oppurtunity to enhance my skills.</textarea>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="agreeCheck" checked disabled>
+                <label for="agreeCheck">I have read and agree to all the terms and conditions mentioned above.</label>
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-submit" disabled>Submit</button>
+                <button class="btn" onclick="history.back()">Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Page (hidden by default) -->
+    <div class="main-content" id="confirmationPage" style="display:none; text-align:center;">
+        <div style="margin: 40px 0;">
+            <div style="font-size: 50px; color: #2a6a2a; margin-bottom: 20px;">&#10004;</div>
+            <h2 style="color: #2a6a2a; margin-bottom: 20px;">Resignation Submitted Successfully</h2>
+            <div style="background-color: #f0f9f0; border: 1px solid #b2d8b2; padding: 25px; border-radius: 5px; text-align: left; max-width: 600px; margin: 0 auto;">
+                <table style="width: 100%; font-size: 13px; line-height: 2;">
+                    <tr>
+                        <td style="font-weight: bold; width: 180px;">Employee Name:</td>
+                        <td>Abhijit Samantaray</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Last Working Day:</td>
+                        <td>29 July 2026</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Reason for Leaving:</td>
+                        <td>Better Opportunity</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Status:</td>
+                        <td><span style="color: #e67e22; font-weight: bold;">Pending Approval</span></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Submitted On:</td>
+                        <td id="submittedDate"></td>
+                    </tr>
+                </table>
+            </div>
+            <p style="margin-top: 25px; color: #555; font-size: 13px; line-height: 1.8;">
+                Your resignation request has been forwarded to your Reporting Manager and IBU HR for approval.<br>
+                You will receive an email confirmation shortly.<br>
+                Please continue to fulfill your responsibilities until your last working day.
+            </p>
+            <button class="btn" style="margin-top: 20px;" onclick="window.location.reload()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        function submitResignation() {
+            const agreed = document.getElementById('agreeCheck').checked;
+            const reason = document.getElementById('reason').value;
+
+            if (!agreed) {
+                alert('Please agree to the declaration before submitting.');
+                return;
+            }
+            if (!reason) {
+                alert('Please select a reason for leaving.');
+                return;
+            }
+
+            // Hide resignation form, show confirmation
+            document.querySelector('.main-content').style.display = 'none';
+            document.getElementById('confirmationPage').style.display = 'block';
+
+            // Set submitted date
+            const now = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('submittedDate').textContent = now.toLocaleDateString('en-GB', options);
+        }
+    </script>
+
+</body>
+</html>
